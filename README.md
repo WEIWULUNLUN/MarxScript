@@ -3,7 +3,7 @@
 MarxScript，取 "倚马可待" 之意。在生成式 AI 爆发时代，面向封闭内网环境的文书输入工具。无需在电脑安装任何软件，即可将文字快速送入工作站，让长文书书写不再繁重。     -- 献给无情的病历机器。
 
 > 📖 **完整图文使用教程（微信公众号）**：https://mp.weixin.qq.com/s/NC8e_oQMXp0Une3pdlbEOw
-> 🔧 **最新固件 v86 烧录与使用说明**：[固件烧录与使用说明.md](固件烧录与使用说明.md)（`KBD582/firmware/` 内附 APP + IAP 预编译 hex/bin）
+> 🔧 **最新固件 v93 烧录与使用说明**：[固件烧录与使用说明.md](固件烧录与使用说明.md)（`KBD582/firmware/` 内附 APP + IAP 预编译 hex/bin）
 
 把手机里的中文长文本，通过 BLE 无线「敲」进电脑的 USB HID 键盘方案。
 
@@ -16,7 +16,18 @@ MarxScript，取 "倚马可待" 之意。在生成式 AI 爆发时代，面向�
 | `hid-kbd-mini/` | 微信小程序：蓝牙扫描与连接、文本转按键指令、长文批量下发、累计序号回执与状态对账、发送期间屏幕常亮 |  V1.0 |
 | `KBD582/` | 沁恒 CH582F 固件源码：BLE 自定义 GATT 服务、USB HID 键盘、行协议解析、击键队列与看门狗 | v1（`MarxScript-V1`，广播名 `MarxScript`） |
 
-`KBD582/firmware/` 内附  预编译产物（构建标识 `MarxScript-V1`，广播名 `MarxScript`），文件名统一为 `MarxScript-V1.*`：
+`KBD582/firmware/` 内附两套预编译产物，**目录里不要混用**：
+
+**① 最新预编译固件 v93（推荐烧录）**——完整说明见 [固件烧录与使用说明.md](固件烧录与使用说明.md)：
+
+| 文件 | 用途 |
+| --- | --- |
+| `MarxScript_v93_20261214-2349.hex` | APP 主程序，Intel HEX，**可直接烧录**（地址 `0x0`） |
+| `MarxScript_v93_20261214-2349.bin` | APP 二进制镜像（BLE OTA 用，CRC32 `4101DC9F`） |
+| `MarxScript_IAP_v93_20261214-2349.hex` | IAP 引导程序，**首次烧录必烧**（地址 `0x6E000`） |
+| `MarxScript_IAP_v93_20261214-2349.bin` | IAP 二进制镜像（3196 B） |
+
+**② V1.0 开源基线（v44）**——构建标识 `MarxScript-V1`，广播名 `MarxScript`，文件名统一为 `MarxScript-V1.*`：
 
 | 文件 | 用途 |
 | --- | --- |
@@ -45,8 +56,9 @@ MarxScript，取 "倚马可待" 之意。在生成式 AI 爆发时代，面向�
 
 ### 固件
 
-1. 直接烧录 `KBD582/firmware/MarxScript-V1.hex`（WCH-Link 或 WCH ISP 工具），无需编译。
-2. 若要改源码：用 MounRiver Studio 打开 `KBD582/`，把 `.project` 与 `KBD582.wvproj` 中 `linkedResources` 的占位路径 `SDK_ROOT/EVT/EXAM/...` 改成本机沁恒 CH58x `EVT/EXAM` SDK 的实际位置，再编译。
+1. **推荐直接烧最新 v93**：先烧 `KBD582/firmware/MarxScript_IAP_v93_20261214-2349.hex`（地址 `0x6E000`），再烧 `MarxScript_v93_20261214-2349.hex`（地址 `0x0`），无需编译。步骤与校验见 [固件烧录与使用说明.md](固件烧录与使用说明.md)。
+2. 只想跑最小基线：直接烧 `KBD582/firmware/MarxScript-V1.hex`（WCH-Link 或 WCH ISP 工具），无需编译。
+3. 若要改源码：用 MounRiver Studio 打开 `KBD582/`，把 `.project` 与 `KBD582.wvproj` 中 `linkedResources` 的占位路径 `SDK_ROOT/EVT/EXAM/...` 改成本机沁恒 CH58x `EVT/EXAM` SDK 的实际位置，再编译。
 
 ## 许可与第三方声明
 
